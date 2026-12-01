@@ -2,26 +2,17 @@
 {
     internal class FileImporter
     {
-
-        private readonly string _filePath;
-
-        public FileImporter(string filePath)
-        {
-            _filePath = filePath;
-        }
-
         public static List<string> ImportFile(string filePath)
         {
             List<string> lines = new List<string>();
             try
             {
-                using (var reader = new StreamReader(filePath))
+                using var reader = new StreamReader(filePath);
+                string? line = reader.ReadLine();
+                while (line is not null)
                 {
-                    string? line;
-                    while ((line = reader.ReadLine()) is not null)
-                    {
-                        lines.Add(line);
-                    }
+                    lines.Add(line);
+                    line = reader.ReadLine();
                 }
             }
             catch (Exception ex)

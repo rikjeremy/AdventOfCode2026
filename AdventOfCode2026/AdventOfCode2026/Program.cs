@@ -4,8 +4,12 @@
     {
         static void Main(string[] args)
         {
-            Day1 d1 = new Day1();
-            Console.WriteLine(d1.CalculatePt1());
+
+            Console.WriteLine("*** Day 1 ***");
+            Day1 d1 = new();
+            Console.WriteLine($"Part 1 : {d1.CalculatePt1()}");
+            Console.WriteLine($"Part 2 : {d1.CalculatePt2()}");
+            Console.WriteLine("------------------------");
         }
     }
 }

@@ -1,0 +1,58 @@
+﻿using AdventOfCode2026.Helpers;
+
+namespace AdventOfCode2026
+{
+    internal class Day1 : IDisposable
+    {
+
+        private readonly List<string> _rawData = [];
+        private readonly List<long> _ordered = [];
+        private bool disposedValue;
+
+        public Day1()
+        {
+            _rawData = FileImporter.ImportFile("Files/Day1.txt");
+            _ordered = [.. _rawData.GroupBy(o => o).OrderByDescending(o => o.Count()).Select(o => long.Parse(o.Key))];
+        }
+
+        public string CalculatePt1()
+        {
+            var answer = _ordered
+                .Take(3)
+                .Aggregate(0, (long total, long next) => total != 0 ? total * next : next);
+
+            // As we're multiplying I could have seeded with 1 and removed the ternary, but that will return 1 if the take operation returns an empty list.
+
+            return answer.ToString();
+        }
+
+        public string CalculatePt2()
+        {
+            var answer = _ordered
+                .TakeLast(3)
+                .Aggregate(0, (long total, long next) => total != 0 ? total * next : next);
+
+            return answer.ToString();
+        }
+
+        #region IDisposable
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!disposedValue)
+            {
+                if (disposing)
+                {
+                    _ordered.Clear();
+                }
+                disposedValue = true;
+            }
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+        #endregion
+    }
+}
