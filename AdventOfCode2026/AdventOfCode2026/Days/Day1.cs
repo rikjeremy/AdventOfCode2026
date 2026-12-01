@@ -42,6 +42,7 @@ namespace AdventOfCode2026
             {
                 if (disposing)
                 {
+                    _rawData.Clear();
                     _ordered.Clear();
                 }
                 disposedValue = true;
