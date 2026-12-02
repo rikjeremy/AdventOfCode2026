@@ -20,6 +20,14 @@
                 Console.WriteLine($"Part 2 : {d2.CalculatePt2()}");
                 Console.WriteLine("------------------------");
             }
+
+            Console.WriteLine("*** Day 3 ***");
+            using (Day3 d3 = new())
+            {
+                Console.WriteLine($"Part 1 : {d3.CalculatePt1()}");
+                Console.WriteLine($"Part 2 : {d3.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
         }
     }
 }
