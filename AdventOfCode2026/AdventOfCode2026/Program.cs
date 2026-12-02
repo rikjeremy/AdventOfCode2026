@@ -17,7 +17,7 @@
             using (Day2 d2 = new())
             {
                 Console.WriteLine($"Part 1 : {d2.CalculatePt1()}");
-                //Console.WriteLine($"Part 2 : {d1.CalculatePt2()}");
+                Console.WriteLine($"Part 2 : {d2.CalculatePt2()}");
                 Console.WriteLine("------------------------");
             }
         }

@@ -1,13 +1,10 @@
 ﻿using AdventOfCode2026.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AdventOfCode2026
 {
     internal class Day2 : IDisposable
     {
-        private bool disposedValue;
+        
         private readonly List<char> _waypoints = ['r', 'o', 'y', 'g', 'b', 'v'];
         private readonly List<string> _rawData = [];
 
@@ -18,6 +15,10 @@ namespace AdventOfCode2026
             //_rawData = ["roygbv"];
             //_rawData = ["vbgyor"];
             //_rawData = ["vvvvvv"];
+
+            //_rawData = ["vrvbvg"];
+            //_rawData = ["groovyyoyo"];
+            //_rawData = ["roygbvroygbvroygbv"];
 
             _rawData = FileImporter.ImportFile("Files/Day2.txt");
         }
@@ -36,7 +37,27 @@ namespace AdventOfCode2026
 
         public string CalculatePt2()
         {
-            throw new NotImplementedException();
+            List<char> used = [];
+            long totalDist = 0;
+            char currentChar = _waypoints[0];
+            char lastChar = _waypoints[0];
+
+            while (used.Count < _waypoints.Count)
+            {
+                var distFirst = CountToNext(lastChar, currentChar);
+                var distRest = _waypoints.Count;
+
+                var currentCount = _rawData[0].Count(o => o == currentChar);
+                if (currentCount > 0)
+                {
+                    totalDist += distFirst + (distRest * (currentCount - 1));
+                    lastChar = currentChar;
+                }
+                used.Add(currentChar);
+                currentChar = GetNextLongest(currentChar);
+            }
+
+            return totalDist.ToString();
         }
 
         private int CountToNext(char current, char next)
@@ -52,7 +73,21 @@ namespace AdventOfCode2026
             };
         }
 
+        private char GetNextLongest(char current)
+        {
+            var currentIndex = _waypoints.IndexOf(current);
+            var nextIndex = currentIndex - 1;
+            if (nextIndex < 0)
+            {
+                nextIndex = _waypoints.Count - 1;
+            }
+
+            return _waypoints[nextIndex];
+        }
+
         #region IDisposable
+        private bool disposedValue;
+
         protected virtual void Dispose(bool disposing)
         {
             if (!disposedValue)
@@ -68,7 +103,6 @@ namespace AdventOfCode2026
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }
