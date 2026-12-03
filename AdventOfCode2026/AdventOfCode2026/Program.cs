@@ -25,9 +25,17 @@
             using (Day3 d3 = new())
             {
                 Console.WriteLine($"Part 1 : {d3.CalculatePt1()}");
-                //Console.WriteLine($"Part 2 : {d3.CalculatePt2()}");
+                Console.WriteLine($"Part 2 : {d3.CalculatePt2()}");
                 Console.WriteLine("------------------------");
             }
+
+            //Console.WriteLine("*** Day 4 ***");
+            //using (Day4 d4 = new())
+            //{
+            //    Console.WriteLine($"Part 1 : {d4.CalculatePt1()}");
+            //    Console.WriteLine($"Part 2 : {d4.CalculatePt2()}");
+            //    Console.WriteLine("------------------------");
+            //}
         }
     }
 }

@@ -1,9 +1,4 @@
 ﻿using AdventOfCode2026.Helpers;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.Design;
-using System.Text;
 
 namespace AdventOfCode2026
 {
@@ -18,7 +13,7 @@ namespace AdventOfCode2026
             //_rawData = ["#...#", ".....", ".....", ".....", "#...#"];
             //_rawData = [".#..#", ".....", ".....", ".#..#", "....."];
             //_rawData = [".....", ".....", ".##..", ".##..", "....."];
-            _rawData = ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"];
+            //_rawData = ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"];
 
             //_rawData = ["#..#", ".##.", ".##.", "#..#"];
             //_rawData = ["#...#", ".....", "..#.#", ".....", "#.#.#"];
@@ -29,9 +24,19 @@ namespace AdventOfCode2026
 
             //_rawData = ["#####", "#####", "#####", "#####", "#####"];
 
+            //_rawData = ["#...#", ".....", ".....", ".....", "#...#"];
+            //_rawData = [".#...", "....#", ".....", "#....", "...#."];
+            //_rawData = ["..#..", ".....", "#...#", ".....", "..#.."];
+            //_rawData = ["....#..", ".......", "#......", ".......", "......#", ".......", "..#...."];
 
+            //_rawData = ["#..#..#", ".......", ".......", "#..#..#", ".......", ".......", "#..#..#"];
+            //_rawData = ["..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."];
 
-            //_rawData = FileImporter.ImportFile("Files/Day3.txt");
+            //_rawData = ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"];
+
+            //_rawData = ["#######", "#######", "#######", "#######", "#######", "#######", "#######"];
+
+            _rawData = FileImporter.ImportFile("Files/Day3.txt");
         }
 
         public string CalculatePt1()
@@ -52,22 +57,76 @@ namespace AdventOfCode2026
 
                 for (var i = 0; i < indexes.Count - 1; i++)
                 {
-                    var offset = indexes[i + 1] - indexes[i];
-                    if (currentRow + offset < _rawData.Count && _rawData[currentRow + offset][indexes[i]] == TREE && _rawData[currentRow + offset][indexes[i+1]] == TREE)
+                    for (var o = i + 1; o < indexes.Count; o++)
                     {
-                        squares++;
+                        var offset = indexes[o] - indexes[i];
+                        if (currentRow + offset < _rawData.Count && _rawData[currentRow + offset][indexes[i]] == TREE && _rawData[currentRow + offset][indexes[o]] == TREE)
+                        {
+                            squares++;
+                        }
                     }
                 }
 
             }
 
             return squares.ToString();
-
         }
 
         public string CalculatePt2()
         {
-            throw new NotImplementedException();
+            var squares = 0;
+
+
+            var xUpper = _rawData[0].Length - 1;
+            var yUpper = _rawData.Count - 1;
+
+            HashSet<(int x, int y)> trees = [];
+            HashSet<(int x, int y)> used = [];
+
+            // get coords for every tree
+            for (var rowIndex = 0; rowIndex < _rawData.Count; rowIndex++)
+            {
+                var row = _rawData[rowIndex];
+                for (var colIndex = 0; colIndex < row.Length; colIndex++)
+                {
+                    if (row[colIndex] == TREE)
+                    {
+                        trees.Add((colIndex, rowIndex));
+                    }
+                }
+            }
+
+            foreach (var tree in trees)
+            {
+                var maxRow = tree.y + tree.x;
+                var potentialFirsts = trees.Where(o => o.x > tree.x && o.y >= tree.y).ToList();
+                used.Add(tree);
+
+                foreach (var potTree in potentialFirsts)
+                {
+                    var xOffset = potTree.x - tree.x;
+                    var yOffset = potTree.y - tree.y;
+
+                    var x2 = potTree.x - yOffset;
+                    var y2 = potTree.y + xOffset;
+
+                    var x3 = x2 - xOffset;
+                    var y3 = y2 - yOffset;
+
+                    if (y2 > yUpper || x3 < 0 || used.Overlaps([(x2, y2), (x3, y3)]))
+                    {
+                        continue;
+                    }
+
+                    if (_rawData[y2][x2] == TREE && _rawData[y3][x3] == TREE)
+                    {
+                        squares++;
+                    }
+                }
+                
+            }
+
+            return squares.ToString();
         }
 
         #region IDisposable
@@ -79,7 +138,7 @@ namespace AdventOfCode2026
             {
                 if (disposing)
                 {
-
+                    _rawData.Clear();
                 }
                 disposedValue = true;
             }
