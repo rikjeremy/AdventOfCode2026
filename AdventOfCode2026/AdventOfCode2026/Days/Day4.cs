@@ -31,27 +31,7 @@ namespace AdventOfCode2026
 
             foreach (var barcode in _rawData)
             {
-
-                var uniqueChars = barcode.Where(o => o != '?').Distinct().Count();
-
-                // we can shortcut if there is only 1 fixed character or there are no fixed characters
-                if (uniqueChars < 2)
-                {
-                    instructions++;
-                    continue;
-                }
-
-                // otherwise we need to find the shortest length where each unique character have moduli that no _different_ character has.
-                for (var i = uniqueChars; i <= barcode.Length; i++)
-                {
-                    HashSet<(char letter, int modulus)> moduli = [.. barcode.Index().Where(o => o.Item != '?').Select(o => (o.Item, o.Index % i))];
-
-                    if (moduli.Select(o => o.modulus).Distinct().Count() == moduli.Count)
-                    {
-                        instructions += i;
-                        break;
-                    }
-                }
+                instructions += GetInstructionCount(barcode);
             }
 
             sw.Stop();
@@ -61,32 +41,37 @@ namespace AdventOfCode2026
         public string CalculatePt2()
         {
             var sw = Stopwatch.StartNew();
-            var instructions = 0;
-
+ 
             var barcode = string.Concat(_rawData.Select(o => o.Trim()));
+
+            var instructions = GetInstructionCount(barcode);
+
+            sw.Stop();
+            return $"{instructions} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
+        }
+
+        private static int GetInstructionCount(string barcode)
+        {
             var uniqueChars = barcode.Where(o => o != '?').Distinct().Count();
 
             // we can shortcut if there is only 1 fixed character or there are no fixed characters
             if (uniqueChars < 2)
             {
-                instructions++;
-                sw.Stop();
-                return $"{instructions} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
+                return 1;
             }
 
+            // otherwise we need to find the shortest length where each unique character have moduli that no _different_ character has.
             for (var i = uniqueChars; i <= barcode.Length; i++)
             {
                 HashSet<(char letter, int modulus)> moduli = [.. barcode.Index().Where(o => o.Item != '?').Select(o => (o.Item, o.Index % i))];
+                HashSet<int> distinctModuli = [.. moduli.Select(o => o.modulus)];
 
-                if (moduli.Select(o => o.modulus).Distinct().Count() == moduli.Count)
+                if (distinctModuli.Count == moduli.Count)
                 {
-                    instructions += i;
-                    break;
+                    return i;
                 }
             }
-
-            sw.Stop();
-            return $"{instructions} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
+            return 0;
         }
 
         #region IDisposable
