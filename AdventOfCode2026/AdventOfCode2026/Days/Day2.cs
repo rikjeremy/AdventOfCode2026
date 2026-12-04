@@ -1,4 +1,5 @@
 ﻿using AdventOfCode2026.Helpers;
+using System.Diagnostics;
 
 namespace AdventOfCode2026
 {
@@ -25,6 +26,7 @@ namespace AdventOfCode2026
 
         public string CalculatePt1()
         {
+            var sw = Stopwatch.StartNew();
             long totalCount = 0;
             char currentChar = _waypoints[0];
             foreach (char c in _rawData[0])
@@ -32,11 +34,13 @@ namespace AdventOfCode2026
                 totalCount += CountToNext(currentChar, c);
                 currentChar = c;
             }
-            return totalCount.ToString();
+            sw.Stop();
+            return $"{totalCount} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
         }
 
         public string CalculatePt2()
         {
+            var sw = Stopwatch.StartNew();
             List<char> used = [];
             long totalDist = 0;
             char currentChar = _waypoints[0];
@@ -57,7 +61,8 @@ namespace AdventOfCode2026
                 currentChar = GetNextLongest(currentChar);
             }
 
-            return totalDist.ToString();
+            sw.Stop();
+            return $"{totalDist} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
         }
 
         private int CountToNext(char current, char next)

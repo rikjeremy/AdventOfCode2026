@@ -1,4 +1,5 @@
 ﻿using AdventOfCode2026.Helpers;
+using System.Diagnostics;
 
 namespace AdventOfCode2026
 {
@@ -41,6 +42,7 @@ namespace AdventOfCode2026
 
         public string CalculatePt1()
         {
+            var sw = Stopwatch.StartNew();
             var squares = 0;
 
             for (var currentRow = 0; currentRow < _rawData.Count - 1; currentRow++)
@@ -69,13 +71,14 @@ namespace AdventOfCode2026
 
             }
 
-            return squares.ToString();
+            sw.Stop();
+            return $"{squares} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
         }
 
         public string CalculatePt2()
         {
+            var sw = Stopwatch.StartNew();
             var squares = 0;
-
 
             var xUpper = _rawData[0].Length - 1;
             var yUpper = _rawData.Count - 1;
@@ -126,7 +129,8 @@ namespace AdventOfCode2026
                 
             }
 
-            return squares.ToString();
+            sw.Stop();
+            return $"{squares} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
         }
 
         #region IDisposable

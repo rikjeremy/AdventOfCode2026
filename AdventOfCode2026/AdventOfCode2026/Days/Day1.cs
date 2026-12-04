@@ -1,4 +1,5 @@
 ﻿using AdventOfCode2026.Helpers;
+using System.Diagnostics;
 
 namespace AdventOfCode2026
 {
@@ -17,22 +18,25 @@ namespace AdventOfCode2026
 
         public string CalculatePt1()
         {
+            var sw = Stopwatch.StartNew();
             var answer = _ordered
                 .Take(3)
                 .Aggregate(0, (long total, long next) => total != 0 ? total * next : next);
 
             // As we're multiplying I could have seeded with 1 and removed the ternary, but that will return 1 if the take operation returns an empty list.
-
-            return answer.ToString();
+            sw.Stop();
+            return $"{answer} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
         }
 
         public string CalculatePt2()
         {
+            var sw = Stopwatch.StartNew();
             var answer = _ordered
                 .TakeLast(3)
                 .Aggregate(0, (long total, long next) => total != 0 ? total * next : next);
 
-            return answer.ToString();
+            sw.Stop();
+            return $"{answer} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
         }
 
         #region IDisposable
