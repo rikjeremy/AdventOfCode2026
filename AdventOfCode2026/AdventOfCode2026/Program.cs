@@ -45,11 +45,19 @@
                 Console.WriteLine("------------------------");
             }
 
-            //Console.WriteLine("*** Day 6 ***");
-            //using (Day6 d6 = new())
+            Console.WriteLine("*** Day 6 ***");
+            using (Day6 d6 = new())
+            {
+                Console.WriteLine($"Part 1 : {d6.CalculatePt1()}");
+                Console.WriteLine($"Part 2 : {d6.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
+
+            //Console.WriteLine("*** Day 7 ***");
+            //using (Day7 d7 = new())
             //{
-            //    Console.WriteLine($"Part 1 : {d6.CalculatePt1()}");
-            //    Console.WriteLine($"Part 2 : {d6.CalculatePt2()}");
+            //    Console.WriteLine($"Part 1 : {d7.CalculatePt1()}");
+            //    Console.WriteLine($"Part 2 : {d7.CalculatePt2()}");
             //    Console.WriteLine("------------------------");
             //}
         }
