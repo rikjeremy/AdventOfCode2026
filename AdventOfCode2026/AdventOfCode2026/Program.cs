@@ -53,13 +53,13 @@
                 Console.WriteLine("------------------------");
             }
 
-            //Console.WriteLine("*** Day 7 ***");
-            //using (Day7 d7 = new())
-            //{
-            //    Console.WriteLine($"Part 1 : {d7.CalculatePt1()}");
-            //    Console.WriteLine($"Part 2 : {d7.CalculatePt2()}");
-            //    Console.WriteLine("------------------------");
-            //}
+            Console.WriteLine("*** Day 7 ***");
+            using (Day7 d7 = new())
+            {
+                Console.WriteLine($"Part 1 : {d7.CalculatePt1()}");
+                //    Console.WriteLine($"Part 2 : {d7.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
         }
     }
 }
