@@ -57,7 +57,7 @@
             using (Day7 d7 = new())
             {
                 Console.WriteLine($"Part 1 : {d7.CalculatePt1()}");
-                //    Console.WriteLine($"Part 2 : {d7.CalculatePt2()}");
+                //Console.WriteLine($"Part 2 : {d7.CalculatePt2()}"); // need to come back to this one when I have time
                 Console.WriteLine("------------------------");
             }
         }

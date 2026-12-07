@@ -6,7 +6,7 @@ namespace AdventOfCode2026
     internal class Day7 : IDisposable
     {
         private readonly List<string> _rawData = [];
-        private readonly Dictionary<string, PointInstruction> _parsedInstructions = [];
+        private readonly Dictionary<string, List<PointInstruction>> _parsedInstructions = [];
 
         public Day7()
         {
@@ -29,7 +29,13 @@ namespace AdventOfCode2026
                 var parsed = ParsePointInstruction(instruction);
                 if (parsed != null)
                 {
-                    _parsedInstructions.Add(parsed.PointName, parsed);
+
+                    if (!_parsedInstructions.ContainsKey(parsed.PointName))
+                    {
+                        _parsedInstructions.Add(parsed.PointName, []);
+                    }
+
+                    _parsedInstructions[parsed.PointName].Add(parsed);
                 }
             }
         }
@@ -48,8 +54,9 @@ namespace AdventOfCode2026
         public string CalculatePt2()
         {
             var sw = Stopwatch.StartNew();
-            var answer = 0;
+            var answer = "";
 
+            answer = CalculatePoint("X");
 
             sw.Stop();
             return $"{answer} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
@@ -58,44 +65,73 @@ namespace AdventOfCode2026
 
         private string CalculatePoint(string name)
         {
-            var currPoint = _parsedInstructions[name];
+            // start of part 2 - will come back to this
+            //if(!_parsedInstructions.TryGetValue(name, out var currPoints))
+            //{
+            //    currPoints = FixBreak(name);
+            //    _parsedInstructions.Add(name, currPoints);
+            //}
 
-            if (currPoint.ResolvedLocation != "")
+            var currPoints = _parsedInstructions[name];
+            
+            foreach (var currPoint in currPoints)
             {
-                return currPoint.ResolvedLocation;
+
+                if (currPoint.ResolvedLocation != "")
+                {
+                    return currPoint.ResolvedLocation;
+                }
+
+                if (currPoint.Action == PointAction.Offset)
+                {
+                    string[] paramSplit = currPoint.Parameter.Split(",", StringSplitOptions.TrimEntries);
+                    (int x, int y, string from) parameters = (int.Parse(paramSplit[0]), int.Parse(paramSplit[1]), paramSplit[2]);
+                    var nextPointStr = CalculatePoint(parameters.from);
+                    string[] pointSplit = nextPointStr.Split(",", StringSplitOptions.TrimEntries);
+                    (int x, int y) nextPoint = (int.Parse(pointSplit[0]), int.Parse(pointSplit[1]));
+                    currPoint.ResolvedLocation = $"{nextPoint.x + parameters.x}, {nextPoint.y + parameters.y}";
+                }
+
+                if (currPoint.Action == PointAction.Between)
+                {
+                    string[] paramSplit = currPoint.Parameter.Split(",", StringSplitOptions.TrimEntries);
+                    (string first, string second) parameters = (paramSplit[0], paramSplit[1]);
+                    var firstPointStr = CalculatePoint(parameters.first);
+                    var secondPointStr = CalculatePoint(parameters.second);
+
+                    string[] firstPointSplit = firstPointStr.Split(",", StringSplitOptions.TrimEntries);
+                    (int x, int y) firstPoint = (int.Parse(firstPointSplit[0]), int.Parse(firstPointSplit[1]));
+
+                    string[] secondPointSplit = secondPointStr.Split(",", StringSplitOptions.TrimEntries);
+                    (int x, int y) secondPoint = (int.Parse(secondPointSplit[0]), int.Parse(secondPointSplit[1]));
+
+                    int x = Math.Min(firstPoint.x, secondPoint.x) + (Math.Abs(firstPoint.x - secondPoint.x) / 2);
+                    int y = Math.Min(firstPoint.y, secondPoint.y) + (Math.Abs(firstPoint.y - secondPoint.y) / 2);
+
+                    currPoint.ResolvedLocation = $"{x},{y}";
+                }
             }
 
-            if (currPoint.Action == PointAction.Offset)
+            if (currPoints.Select(o=>o.ResolvedLocation).Distinct().Count() != 1)
             {
-                string[] paramSplit = currPoint.Parameter.Split(",", StringSplitOptions.TrimEntries);
-                (int x, int y, string from) parameters = (int.Parse(paramSplit[0]), int.Parse(paramSplit[1]), paramSplit[2]);
-                var nextPointStr = CalculatePoint(parameters.from);
-                string[] pointSplit = nextPointStr.Split(",", StringSplitOptions.TrimEntries);
-                (int x, int y) nextPoint = (int.Parse(pointSplit[0]), int.Parse(pointSplit[1]));
-                currPoint.ResolvedLocation = $"{nextPoint.x + parameters.x}, {nextPoint.y + parameters.y}";
+                Debugger.Break();
             }
 
-            if (currPoint.Action == PointAction.Between)
-            {
-                string[] paramSplit = currPoint.Parameter.Split(",", StringSplitOptions.TrimEntries);
-                (string first, string second) parameters = (paramSplit[0], paramSplit[1]);
-                var firstPointStr = CalculatePoint(parameters.first);
-                var secondPointStr = CalculatePoint(parameters.second);
-
-                string[] firstPointSplit = firstPointStr.Split(",", StringSplitOptions.TrimEntries);
-                (int x, int y) firstPoint = (int.Parse(firstPointSplit[0]), int.Parse(firstPointSplit[1]));
-
-                string[] secondPointSplit = secondPointStr.Split(",", StringSplitOptions.TrimEntries);
-                (int x, int y) secondPoint = (int.Parse(secondPointSplit[0]), int.Parse(secondPointSplit[1]));
-
-                int x = Math.Min(firstPoint.x, secondPoint.x) + (Math.Abs(firstPoint.x - secondPoint.x) / 2);
-                int y = Math.Min(firstPoint.y, secondPoint.y) + (Math.Abs(firstPoint.y - secondPoint.y) / 2);
-
-                currPoint.ResolvedLocation = $"{x},{y}";
-            }
-            return currPoint.ResolvedLocation;
+            return currPoints[0].ResolvedLocation;
 
         }
+
+        //private List<PointInstruction> FixBreak(string name)
+        //{
+        //     List<KeyValuePair<string,List<PointInstruction>>> LinkedInstructions = [.. _parsedInstructions.Where(o=>o.Value.Any(p=>p.Parameter.Split(',').Contains(name)))];
+
+        //    //WIP
+
+
+        //    Debugger.Break();
+
+        //    return [];
+        //}
 
 
         private static PointInstruction? ParsePointInstruction(string pointString)
