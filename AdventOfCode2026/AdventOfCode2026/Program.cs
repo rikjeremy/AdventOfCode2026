@@ -60,6 +60,14 @@
                 //Console.WriteLine($"Part 2 : {d7.CalculatePt2()}"); // need to come back to this one when I have time
                 Console.WriteLine("------------------------");
             }
+
+            Console.WriteLine("*** Day 8 ***");
+            using (Day8 d8 = new())
+            {
+                Console.WriteLine($"Part 1 : {d8.CalculatePt1()}");
+                Console.WriteLine($"Part 2 : {d8.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
         }
     }
 }
