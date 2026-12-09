@@ -1,6 +1,8 @@
 ﻿using AdventOfCode2026.Helpers;
+using Microsoft.Win32.SafeHandles;
 using System.Collections;
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace AdventOfCode2026
@@ -51,20 +53,56 @@ namespace AdventOfCode2026
         public string CalculatePt2()
         {
             var sw = Stopwatch.StartNew();
-            int answer = 0;
+            var answer = "";
 
-            answer = 1;
+            var seed = _rawData.First(o => o.StartsWith("Seed:")).TrimStart("Seed:").Trim().ToArray();
+            long pwStart = 100000000000000 + int.Parse(_rawData.First(o => o.StartsWith("Password start:")).TrimStart("Password start:").Trim());
+            var pwLength = int.Parse(_rawData.First(o => o.StartsWith("Password length:")).TrimStart("Password length:").Trim());
 
-            long running = 8;
+            var minLength = pwStart + pwLength;
+
+            List<char> work = [.. seed];
+
+            using (SafeFileHandle handle = File.OpenHandle(@"c:\temp\day7.bin", FileMode.Create, FileAccess.ReadWrite, FileShare.None))
+            {
+
+                // write the seed to the file
+                var seedPayload = Encoding.ASCII.GetBytes(seed);
+
+                RandomAccess.Write(handle, seedPayload, 0);
+
+                var step = 1;
+                do
+                {
+                    var bytesToRead = step;
+                    Span<byte>
+
+
+                    work.AddRange(work[(step - 1)..(step - 1 + step)].AsEnumerable().Reverse());
+                    step++;
+                } while (work.Count < minLength);
+
+
+
+
+            }
+
+
+
+
+            var step = 1;
             do
             {
-                running += answer;
-                answer++;
+                work.AddRange(work[(step - 1)..(step - 1 + step)].AsEnumerable().Reverse());
+                step++;
+            } while (work.Count < minLength);
 
-            } while (running < 100000000000076);
+            answer = string.Concat(work[(pwStart - 1)..(pwStart - 1 + pwLength)]);
 
 
-            
+
+
+
 
             sw.Stop();
             return $"{answer} in {sw.Elapsed.TotalMilliseconds:#,##0.00}ms";
