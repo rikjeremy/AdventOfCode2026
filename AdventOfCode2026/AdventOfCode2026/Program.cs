@@ -68,6 +68,30 @@
                 Console.WriteLine($"Part 2 : {d8.CalculatePt2()}");
                 Console.WriteLine("------------------------");
             }
+
+            Console.WriteLine("*** Day 9 ***");
+            using (Day9 d9 = new())
+            {
+                Console.WriteLine($"Part 1 : {d9.CalculatePt1()}");
+                //Console.WriteLine($"Part 2 : {d9.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
+
+            Console.WriteLine("*** Day 10 ***");
+            //using (Day10 d10 = new())
+            {
+                //Console.WriteLine($"Part 1 : {d10.CalculatePt1()}");
+                //Console.WriteLine($"Part 2 : {d10.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
+
+            Console.WriteLine("*** Day 11 ***");
+            using (Day11 d11 = new())
+            {
+                Console.WriteLine($"Part 1 : {d11.CalculatePt1()}");
+                //Console.WriteLine($"Part 2 : {d11.CalculatePt2()}");
+                Console.WriteLine("------------------------");
+            }
         }
     }
 }

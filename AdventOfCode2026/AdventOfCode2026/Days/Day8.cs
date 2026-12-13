@@ -7,8 +7,6 @@ namespace AdventOfCode2026
     {
         private readonly List<string> _rawData = [];
 
-        private int _currentDepth;
-
         public Day8()
         {
             // test data
